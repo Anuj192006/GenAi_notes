@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GEN AI  Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="progress-bar" aria-hidden="true">
+      <span id="progressFill"></span>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-card">
+          <p class="brand-kicker">Study Dashboard</p>
+          <h1>Machine Learning &amp; AI</h1>
+          <p class="brand-copy">
+            End-semester notes built for theory, viva, MCQs, and coding practice.
+          </p>
+        </div>
+
+        <div class="sidebar-heading">
+          <p>Lecture Navigator</p>
+          <button id="mobileClose" class="ghost-button sidebar-close" type="button">
+            Close
+          </button>
+        </div>
+
+        <nav id="lectureNav" class="lecture-nav" aria-label="Lecture navigation"></nav>
+      </aside>
+
+      <button
+        id="sidebarBackdrop"
+        class="sidebar-backdrop"
+        type="button"
+        aria-label="Close lecture menu"
+      ></button>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="mobileMenu" class="ghost-button mobile-menu" type="button">
+              Lectures
+            </button>
+            <div class="topbar-copy">
+              <p class="topbar-kicker">Complete Syllabus</p>
+              <h2>Readable, exam-focused notes with code and revision support</h2>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <label class="search-box" for="searchInput">
+              <span>Search</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search inside the current lecture"
+                autocomplete="off"
+              />
+            </label>
+            <button id="clearSearch" class="ghost-button" type="button">Clear</button>
+            <button id="themeToggle" class="primary-button" type="button">
+              Dark mode
+            </button>
+          </div>
+        </header>
+
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <p class="hero-kicker">ML + GenAI Semester Companion</p>
+            <h3>
+              Detailed notes first, polished interface second. Every lecture keeps
+              beginner intuition, theory, math, code, viva points, pitfalls, and
+              revision cues in one place.
+            </h3>
+            <p>
+              Use the lecture sidebar to switch topics, search within the active
+              lecture, copy code instantly, and track your reading progress while you
+              revise.
+            </p>
+          </div>
+
+          <div class="hero-metrics">
+            <article class="metric-card">
+              <span class="metric-label">Lectures</span>
+              <strong>20</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Subtopics</span>
+              <strong id="topicCount">0</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Visited</span>
+              <strong id="visitedCount">0 / 20</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="status-strip">
+          <div class="status-item">
+            <span class="status-label">Current lecture</span>
+            <strong id="activeLectureLabel">Lecture 1</strong>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Reading progress</span>
+            <strong id="progressLabel">0%</strong>
+          </div>
+          <div class="status-item status-wide">
+            <span class="status-label">Search status</span>
+            <strong id="searchStatus">Search is scoped to the visible lecture.</strong>
+          </div>
+        </section>
+
+        <section class="notes-stage">
+          <article id="lectureContent" class="lecture-content" aria-live="polite"></article>
+        </section>
+      </main>
+    </div>
+
+    <button id="backToTop" class="back-to-top" type="button">Top</button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
